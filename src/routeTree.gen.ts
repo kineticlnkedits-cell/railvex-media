@@ -10,33 +10,133 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppLeadsRouteImport } from './routes/app.leads'
+import { Route as AppPaymentsRouteImport } from './routes/app.payments'
+import { Route as AppReferRouteImport } from './routes/app.refer'
+import { Route as AppStoreRouteImport } from './routes/app.store'
+import { Route as AppToolsToolRouteImport } from './routes/app.tools.$tool'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeadsRoute = AppLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaymentsRoute = AppPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReferRoute = AppReferRouteImport.update({
+  id: '/refer',
+  path: '/refer',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppStoreRoute = AppStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppToolsToolRoute = AppToolsToolRouteImport.update({
+  id: '/tools/$tool',
+  path: '/tools/$tool',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/welcome': typeof WelcomeRoute
+  '/app/leads': typeof AppLeadsRoute
+  '/app/payments': typeof AppPaymentsRoute
+  '/app/refer': typeof AppReferRoute
+  '/app/store': typeof AppStoreRoute
+  '/app/': typeof AppIndexRoute
+  '/app/tools/$tool': typeof AppToolsToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/welcome': typeof WelcomeRoute
+  '/app/leads': typeof AppLeadsRoute
+  '/app/payments': typeof AppPaymentsRoute
+  '/app/refer': typeof AppReferRoute
+  '/app/store': typeof AppStoreRoute
+  '/app': typeof AppIndexRoute
+  '/app/tools/$tool': typeof AppToolsToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/welcome': typeof WelcomeRoute
+  '/app/leads': typeof AppLeadsRoute
+  '/app/payments': typeof AppPaymentsRoute
+  '/app/refer': typeof AppReferRoute
+  '/app/store': typeof AppStoreRoute
+  '/app/': typeof AppIndexRoute
+  '/app/tools/$tool': typeof AppToolsToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/welcome'
+    | '/app/leads'
+    | '/app/payments'
+    | '/app/refer'
+    | '/app/store'
+    | '/app/'
+    | '/app/tools/$tool'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/welcome'
+    | '/app/leads'
+    | '/app/payments'
+    | '/app/refer'
+    | '/app/store'
+    | '/app'
+    | '/app/tools/$tool'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/welcome'
+    | '/app/leads'
+    | '/app/payments'
+    | '/app/refer'
+    | '/app/store'
+    | '/app/'
+    | '/app/tools/$tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  WelcomeRoute: typeof WelcomeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +148,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/leads': {
+      id: '/app/leads'
+      path: '/leads'
+      fullPath: '/app/leads'
+      preLoaderRoute: typeof AppLeadsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/payments': {
+      id: '/app/payments'
+      path: '/payments'
+      fullPath: '/app/payments'
+      preLoaderRoute: typeof AppPaymentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/refer': {
+      id: '/app/refer'
+      path: '/refer'
+      fullPath: '/app/refer'
+      preLoaderRoute: typeof AppReferRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/store': {
+      id: '/app/store'
+      path: '/store'
+      fullPath: '/app/store'
+      preLoaderRoute: typeof AppStoreRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tools/$tool': {
+      id: '/app/tools/$tool'
+      path: '/tools/$tool'
+      fullPath: '/app/tools/$tool'
+      preLoaderRoute: typeof AppToolsToolRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppLeadsRoute: typeof AppLeadsRoute
+  AppPaymentsRoute: typeof AppPaymentsRoute
+  AppReferRoute: typeof AppReferRoute
+  AppStoreRoute: typeof AppStoreRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppToolsToolRoute: typeof AppToolsToolRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppLeadsRoute: AppLeadsRoute,
+  AppPaymentsRoute: AppPaymentsRoute,
+  AppReferRoute: AppReferRoute,
+  AppStoreRoute: AppStoreRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppToolsToolRoute: AppToolsToolRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  WelcomeRoute: WelcomeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
